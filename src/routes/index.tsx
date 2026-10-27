@@ -27,7 +27,7 @@ const initial: Junction[] = [
   { id: "J6", name: "Tech Park", x: 85, y: 55 },
   { id: "J7", name: "Lake View", x: 32, y: 88 },
   { id: "J8", name: "Rail Stn", x: 68, y: 88 },
-].map((j, i) => ({ ...j, load: 30 + i * 8, signal: (["green", "red", "amber"] as Signal[])[i % 3], timer: 10 + i * 3 }));
+].map((j, i) => ({ ...j, load: 30 + i * 8, signal: (["green", "red", "amber"] as Signal[])[i % 3]!, timer: 10 + i * 3 }));
 
 const roads: [number, number][] = [[0,1],[1,2],[3,4],[4,5],[0,3],[1,4],[2,5],[3,6],[4,6],[4,7],[5,7],[6,7]];
 const incidentPool = ["Minor collision", "Vehicle breakdown", "Road work", "Water logging", "VIP movement", "Signal fault"];
@@ -63,8 +63,8 @@ function Index() {
         return next;
       });
       if (Math.random() < 0.08) {
-        const j = initial[Math.floor(Math.random() * initial.length)];
-        setIncidents((i) => [{ t: j.name, msg: incidentPool[Math.floor(Math.random() * incidentPool.length)], at: new Date().toLocaleTimeString() }, ...i].slice(0, 8));
+        const j = initial[Math.floor(Math.random() * initial.length)]!;
+        setIncidents((i) => [{ t: j.name, msg: incidentPool[Math.floor(Math.random() * incidentPool.length)]!, at: new Date().toLocaleTimeString() }, ...i].slice(0, 8));
       }
     }, 1000);
     return () => clearInterval(id);
@@ -106,11 +106,11 @@ function Index() {
           <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-card grid-bg">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
               {roads.map(([a, b], i) => {
-                const l = (js[a].load + js[b].load) / 2;
+                const l = (js[a]!.load + js[b]!.load) / 2;
                 return (
                   <g key={i}>
-                    <line x1={js[a].x} y1={js[a].y} x2={js[b].x} y2={js[b].y} stroke="var(--road)" strokeWidth={2.4} vectorEffect="non-scaling-stroke" style={{ strokeWidth: 14 }} />
-                    <line x1={js[a].x} y1={js[a].y} x2={js[b].x} y2={js[b].y} stroke={loadColor(l)} vectorEffect="non-scaling-stroke" style={{ strokeWidth: 4, transition: "stroke 1s" }} strokeDasharray="6 6" className="flow-dash" />
+                    <line x1={js[a]!.x} y1={js[a]!.y} x2={js[b]!.x} y2={js[b]!.y} stroke="var(--road)" strokeWidth={2.4} vectorEffect="non-scaling-stroke" style={{ strokeWidth: 14 }} />
+                    <line x1={js[a]!.x} y1={js[a]!.y} x2={js[b]!.x} y2={js[b]!.y} stroke={loadColor(l)} vectorEffect="non-scaling-stroke" style={{ strokeWidth: 4, transition: "stroke 1s" }} strokeDasharray="6 6" className="flow-dash" />
                   </g>
                 );
               })}
